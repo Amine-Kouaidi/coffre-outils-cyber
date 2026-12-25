@@ -24,3 +24,5 @@ textarea{height:130px;resize:vertical;font-size:16px;margin:6px 0 12px;display:b
 .gros{font-size:clamp(28px,5.4vw,54px);font-weight:800;letter-spacing:-.05em;line-height:1.1;margin:22px 0 10px;overflow-wrap:anywhere}
 .doux{color:var(--doux)}.bien{color:var(--menthe)}.mal{color:var(--mal)}.moyen{color:var(--moyen)}
 table{border-collapse:collapse;width:100%;margin:22px 0}th,td{border-top:1px solid var(--trait);padding:10px 0;text-align:left;font-weight:400}td{font-weight:700;text-align:right;padding-left:16px}
+ul{list-style:none;padding:0;margin:18px 0}li{padding:9px 0 9px 28px;position:relative}li::before{content:"!";position:absolute;left:4px;color:var(--jaune);font-weight:800}li.bon::before{content:"+";color:var(--menthe)}
+output{display:block;background:var(--creux);padding:26px 22px;font-size:clamp(20px,3.2vw,30px);font-weight:700;overflow-wrap:anywhere;line-height:1.35;margin-bottom:16px;user-select:all}
