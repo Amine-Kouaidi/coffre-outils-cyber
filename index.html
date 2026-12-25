@@ -8,3 +8,15 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header>
+  <form id="invite" autocomplete="off">
+    <label for="commande">coffre&nbsp;$</label>
+    <input id="commande" placeholder="tape « aide », ou « hash bonjour »" spellcheck="false" autocapitalize="off">
+  </form>
+  <pre id="sortie" aria-live="polite" hidden></pre>
+  <nav aria-label="Outils">
+    <button data-outil="mdp">mot de passe</button><button data-outil="generer">générer</button><button data-outil="lien">lien</button><button data-outil="hash">hash</button><button data-outil="base64">encoder</button>
+  </nav>
+</header>
+
+<main>
