@@ -105,3 +105,10 @@ async function calculer(octets) {
   }));
   comparer();
 }
+function comparer() {
+  const attendu = $("hash-attendu").value.trim().toLowerCase(), v = $("hash-verdict");
+  if (!attendu) { v.textContent = ""; return; }
+  const nom = Object.keys(empreintes).find((n) => empreintes[n] === attendu);
+  v.textContent = nom ? `Identique (${nom}) : rien n'a été modifié.` : "Différent : ce n'est pas le même contenu.";
+  v.className = nom ? "bien" : "mal";
+}
