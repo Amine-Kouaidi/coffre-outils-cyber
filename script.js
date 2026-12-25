@@ -46,3 +46,12 @@ function testerMdp() {
   $("mdp-temps").className = "gros " + couleur;
   $("mdp-raisons").append(...raisons.map((r) => balise("li", r, r.startsWith("Pas de") || r.endsWith("bien.") ? "bon" : "")));
 }
+$("mdp-texte").oninput = testerMdp;
+$("mdp-voir").onclick = () => {
+  const cache = $("mdp-texte").type === "password";
+  $("mdp-texte").type = cache ? "text" : "password";
+  $("mdp-voir").textContent = cache ? "Cacher" : "Voir";
+};
+
+// ---------- Generateur ----------
+const genre = () => document.querySelector("[name=genre]:checked").value;
