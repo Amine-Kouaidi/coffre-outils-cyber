@@ -122,3 +122,12 @@ $("hash-fichier").onchange = async () => {
   await calculer(new Uint8Array(await f.arrayBuffer()));
   $("hash-nom").textContent = f.name;
 };
+$("hash-attendu").oninput = comparer;
+
+// ---------- Encoder ----------
+function convertir(sens) {
+  const [de, vers] = sens === "encoder" ? ["enc-clair", "enc-code"] : ["enc-code", "enc-clair"];
+  $("enc-erreur").textContent = "";
+  try { $(vers).value = ENCODAGES[$("enc-type").value][sens]($(de).value); }
+  catch { $("enc-erreur").textContent = "Ce texte n'est pas dans le bon format."; }
+}
