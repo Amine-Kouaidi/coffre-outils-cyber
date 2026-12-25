@@ -35,3 +35,31 @@ function domaine(hote) {
   return m.slice(DOUBLES.has(m.slice(-2).join(".")) ? -3 : -2).join(".");
 }
 
+function analyserLien(texte) {
+  let u;
+  try { u = new URL(/^[a-z]+:\/\//i.test(texte) ? texte : "http://" + texte); } catch { return null; }
+  const hote = u.hostname, ip = /^[\d.]+$/.test(hote) || hote.startsWith("[");
+  if (!/^https?:$/.test(u.protocol) || (!hote.includes(".") && !ip)) return null;
+  const dom = ip ? hote : domaine(hote), raisons = [];
+  let points = 0;
+  const ajouter = (p, t) => { points += p; raisons.push(t); };
+
+  if (u.username) ajouter(50, `Piège avec @ : tout ce qui est avant est ignoré, tu irais sur ${hote}.`);
+  const officiel = VRAIS.has(dom) || hote.endsWith(".gouv.fr");
+  if (!officiel) {
+    const propre = hote.replace(/0/g, "o").replace(/1/g, "l").replace(/3/g, "e").replace(/5/g, "s").replace(/rn/g, "m").replace(/vv/g, "w");
+    // on coupe aux points et tirets, pour ne pas confondre "pineapple" et "apple"
+    const marque = Object.keys(MARQUES).find((m) => (hote + "." + propre).split(/[.\-_]/).some((mot) => mot === m || (m.length >= 6 && mot.includes(m))));
+    if (marque) ajouter(60, `Imite ${marque} : le vrai site est ${MARQUES[marque]}, pas ${dom}.`);
+    if (ip) ajouter(45, "Adresse IP au lieu d'un nom de site.");
+    if (hote.includes("xn--")) ajouter(40, "Lettres spéciales qui peuvent imiter un autre nom.");
+    if (RACCOURCIS.has(dom)) ajouter(35, "Lien raccourci : on ne voit pas où il mène.");
+    if (FINS_LOUCHES.has(dom.split(".").pop())) ajouter(25, `Les adresses en .${dom.split(".").pop()} servent souvent à des arnaques.`);
+    if (!ip && hote.split(".").length > 4) ajouter(20, "Beaucoup de sous-domaines, souvent pour cacher le vrai site.");
+    const mots = ["login", "signin", "verif", "secure", "compte", "account", "connexion", "paiement", "amende", "livraison", "wallet"].filter((m) => u.href.toLowerCase().includes(m));
+    if (mots.length) ajouter(Math.min(24, mots.length * 12), "Mots pièges : " + mots.join(", ") + ".");
+  }
+  if (u.protocol === "http:" && /^http:/i.test(texte)) ajouter(10, "Pas de HTTPS : la connexion n'est pas chiffrée.");
+  return { u, dom, officiel, points: Math.min(100, points), raisons };
+}
+
