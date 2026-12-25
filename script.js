@@ -112,3 +112,13 @@ function comparer() {
   v.textContent = nom ? `Identique (${nom}) : rien n'a été modifié.` : "Différent : ce n'est pas le même contenu.";
   v.className = nom ? "bien" : "mal";
 }
+$("hash-texte").oninput = () => { $("hash-nom").textContent = ""; $("hash-fichier").value = ""; calculer(versOctets($("hash-texte").value)); };
+$("hash-fichier").onchange = async () => {
+  const f = $("hash-fichier").files[0];
+  if (!f) return;
+  $("hash-texte").value = "";
+  if (f.size > 500e6) { $("hash-nom").textContent = "Trop gros (500 Mo maximum)."; return; }
+  $("hash-nom").textContent = "Calcul en cours…";
+  await calculer(new Uint8Array(await f.arrayBuffer()));
+  $("hash-nom").textContent = f.name;
+};
