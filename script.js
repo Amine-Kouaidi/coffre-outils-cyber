@@ -23,3 +23,26 @@ function ouvrir(nom) {
 }
 document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => ouvrir(b.dataset.outil)));
 
+// ---------- Mot de passe ----------
+function testerMdp() {
+  const mdp = $("mdp-texte").value;
+  $("mdp-table").hidden = !mdp;
+  $("mdp-raisons").replaceChildren();
+  const barres = [...document.querySelectorAll(".jauge i")];
+  barres.forEach((b) => (b.style.background = ""));
+  if (!mdp) { $("mdp-temps").textContent = "Écris un mot de passe"; $("mdp-temps").className = "gros"; return; }
+
+  const { essais, raisons } = analyserMotDePasse(mdp);
+  // en moyenne on trouve a la moitie des essais
+  const temps = (vitesse) => dureeLisible(essais / 2 / vitesse);
+  $("t-site").textContent = temps(0.1);
+  $("t-lent").textContent = temps(2e4);
+  $("t-vite").textContent = temps(1e11);
+  const bits = Math.log2(essais);
+  const niveau = bits < 30 ? 1 : bits < 45 ? 2 : bits < 60 ? 3 : bits < 78 ? 4 : 5;
+  const couleur = niveau <= 2 ? "mal" : niveau === 3 ? "moyen" : "bien";
+  barres.slice(0, niveau).forEach((b) => (b.style.background = `var(--${couleur === "bien" ? "menthe" : couleur})`));
+  $("mdp-temps").textContent = temps(1e11);
+  $("mdp-temps").className = "gros " + couleur;
+  $("mdp-raisons").append(...raisons.map((r) => balise("li", r, r.startsWith("Pas de") || r.endsWith("bien.") ? "bon" : "")));
+}
