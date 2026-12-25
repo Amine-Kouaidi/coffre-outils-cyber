@@ -34,3 +34,15 @@
     <ul id="mdp-raisons"></ul>
   </section>
 
+  <section id="generer" hidden>
+    <h1>Un mot de passe solide</h1>
+    <output id="gen-sortie"></output>
+    <div class="ligne"><button class="principal" id="gen-autre">Un autre</button><button id="gen-copier">Copier</button><span id="gen-force" class="doux"></span></div>
+    <fieldset><legend>Type</legend>
+      <label><input type="radio" name="genre" value="phrase" checked> Des mots, facile à retenir</label>
+      <label><input type="radio" name="genre" value="hasard"> Des caractères au hasard</label>
+    </fieldset>
+    <label class="curseur">Longueur <b id="gen-nb"></b><input type="range" id="gen-taille"></label>
+    <label id="gen-ligne-symboles"><input type="checkbox" id="gen-symboles" checked> Avec des symboles</label>
+  </section>
+
