@@ -63,3 +63,6 @@ function analyserLien(texte) {
   return { u, dom, officiel, points: Math.min(100, points), raisons };
 }
 
+// ---------- Hash ----------
+const enHex = (octets) => [...new Uint8Array(octets)].map((o) => o.toString(16).padStart(2, "0")).join("");
+
