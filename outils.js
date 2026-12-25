@@ -66,3 +66,34 @@ function analyserLien(texte) {
 // ---------- Hash ----------
 const enHex = (octets) => [...new Uint8Array(octets)].map((o) => o.toString(16).padStart(2, "0")).join("");
 
+// MD5 n'existe pas dans le navigateur, donc on le code (algorithme officiel RFC 1321)
+function md5(octets) {
+  const K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 2 ** 32));
+  const S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+  const n = octets.length, total = ((n + 8) >> 6) * 64 + 64;
+  const b = new Uint8Array(total);
+  b.set(octets); b[n] = 0x80;
+  const vue = new DataView(b.buffer);
+  vue.setUint32(total - 8, (n * 8) >>> 0, true);
+  vue.setUint32(total - 4, Math.floor(n / 2 ** 29), true);
+  let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+  for (let p = 0; p < total; p += 64) {
+    let [A, B, C, D] = [a0, b0, c0, d0];
+    for (let i = 0; i < 64; i++) {
+      const t = i >> 4;
+      let f, g;
+      if (t === 0) { f = (B & C) | (~B & D); g = i; }
+      else if (t === 1) { f = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+      else if (t === 2) { f = B ^ C ^ D; g = (3 * i + 5) % 16; }
+      else { f = C ^ (B | ~D); g = (7 * i) % 16; }
+      const x = (A + f + K[i] + vue.getUint32(p + g * 4, true)) | 0, s = S[t * 4 + (i % 4)];
+      A = D; D = C; C = B;
+      B = (B + ((x << s) | (x >>> (32 - s)))) | 0;
+    }
+    a0 = (a0 + A) | 0; b0 = (b0 + B) | 0; c0 = (c0 + C) | 0; d0 = (d0 + D) | 0;
+  }
+  const r = new DataView(new ArrayBuffer(16));
+  [a0, b0, c0, d0].forEach((v, i) => r.setInt32(i * 4, v, true));
+  return enHex(r.buffer);
+}
+
