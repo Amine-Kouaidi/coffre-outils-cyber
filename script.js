@@ -55,3 +55,10 @@ $("mdp-voir").onclick = () => {
 
 // ---------- Generateur ----------
 const genre = () => document.querySelector("[name=genre]:checked").value;
+function generer() {
+  const n = +$("gen-taille").value;
+  const r = genre() === "phrase" ? genererPhrase(n) : genererHasard(n, $("gen-symboles").checked);
+  $("gen-nb").textContent = genre() === "phrase" ? `${n} mots` : `${n} caractères`;
+  $("gen-sortie").replaceChildren(...[...r.texte].map((c) => balise("span", c, /\d/.test(c) ? "c" : /[a-z]/i.test(c) ? "" : "s")));
+  $("gen-force").textContent = `${Math.floor(r.bits)} bits, cassé en : ${dureeLisible(2 ** (r.bits - 1) / 1e11)}`;
+}
