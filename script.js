@@ -62,3 +62,13 @@ function generer() {
   $("gen-sortie").replaceChildren(...[...r.texte].map((c) => balise("span", c, /\d/.test(c) ? "c" : /[a-z]/i.test(c) ? "" : "s")));
   $("gen-force").textContent = `${Math.floor(r.bits)} bits, cassé en : ${dureeLisible(2 ** (r.bits - 1) / 1e11)}`;
 }
+function reglerGenre() {
+  const phrase = genre() === "phrase", t = $("gen-taille");
+  [t.min, t.max, t.value] = phrase ? [4, 10, 7] : [10, 40, 18];
+  $("gen-ligne-symboles").hidden = phrase;
+  generer();
+}
+document.querySelectorAll("[name=genre]").forEach((r) => (r.onchange = reglerGenre));
+$("gen-taille").oninput = $("gen-symboles").onchange = $("gen-autre").onclick = generer;
+$("gen-copier").onclick = (e) => copier($("gen-sortie").textContent, e.target);
+
