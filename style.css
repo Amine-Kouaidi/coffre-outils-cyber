@@ -29,3 +29,8 @@ output{display:block;background:var(--creux);padding:26px 22px;font-size:clamp(2
 output .c{color:var(--jaune)}output .s{color:var(--menthe)}
 .ligne{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
 fieldset{border:0;padding:0;margin:0 0 18px}legend{color:var(--doux);padding:0;margin-bottom:6px}fieldset label{display:block;padding:5px 0;cursor:pointer}
+input[type=radio],input[type=checkbox],input[type=range]{accent-color:var(--jaune)}
+.curseur{display:block;margin-bottom:14px}.curseur input{display:block;width:min(420px,100%);margin-top:8px}
+.decoupe{font-size:19px;overflow-wrap:anywhere;color:#a585a9;margin:0}.decoupe b{color:var(--jaune)}
+.fichier input{position:absolute;opacity:0;width:1px;height:1px}
+#hash-liste{margin:20px 0}.emp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;border-top:1px solid var(--trait);padding:10px 0}.emp code{font:14px/1.5 JB;overflow-wrap:anywhere}.emp button{padding:6px 11px;font-size:14px}.emp b{color:var(--doux)}
