@@ -65,3 +65,14 @@
     <p id="hash-verdict"></p>
   </section>
 
+  <section id="base64" hidden>
+    <h1>Encoder et décoder</h1>
+    <select id="enc-type" aria-label="Format"><option value="base64">Base64</option><option value="hex">Hexadécimal</option><option value="url">URL (%20)</option></select>
+    <div class="deux">
+      <div><label for="enc-clair">Texte normal</label><textarea id="enc-clair" spellcheck="false"></textarea></div>
+      <div><label for="enc-code">Texte encodé</label><textarea id="enc-code" spellcheck="false"></textarea></div>
+    </div>
+    <p id="enc-erreur" class="mal" role="alert"></p>
+    <p class="doux">Encoder n'est pas chiffrer : tout le monde peut décoder.</p>
+  </section>
+</main>
