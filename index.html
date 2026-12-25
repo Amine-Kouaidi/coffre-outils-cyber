@@ -55,3 +55,13 @@
     <ul id="lien-raisons"></ul>
   </section>
 
+  <section id="hash" hidden>
+    <h1>L'empreinte d'un texte ou d'un fichier</h1>
+    <textarea id="hash-texte" aria-label="Texte à hacher" placeholder="Texte à hacher" spellcheck="false"></textarea>
+    <label class="fichier">Choisir un fichier<input type="file" id="hash-fichier"></label> <span id="hash-nom" class="doux"></span>
+    <div id="hash-liste"></div>
+    <label for="hash-attendu">Comparer avec une empreinte donnée par un site</label>
+    <div class="champ"><input id="hash-attendu" placeholder="Colle l'empreinte attendue" spellcheck="false"></div>
+    <p id="hash-verdict"></p>
+  </section>
+
