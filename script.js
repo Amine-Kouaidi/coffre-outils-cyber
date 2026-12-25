@@ -88,3 +88,20 @@ function testerLien() {
     : r.officiel ? ["Site officiel connu", "gros bien"] : ["Rien de louche", "gros bien"];
   $("lien-raisons").append(...r.raisons.map((t) => balise("li", t)));
 }
+$("lien-texte").oninput = testerLien;
+
+// ---------- Hash ----------
+let empreintes = {}, dernier = 0;
+async function calculer(octets) {
+  const numero = ++dernier;
+  const r = await toutesEmpreintes(octets);
+  if (numero !== dernier) return; // un calcul plus recent est parti
+  empreintes = r;
+  $("hash-liste").replaceChildren(...Object.entries(r).map(([nom, val]) => {
+    const d = balise("div", undefined, "emp"), b = balise("button", "Copier");
+    b.onclick = () => copier(val, b);
+    d.append(balise("b", nom), balise("code", val), b);
+    return d;
+  }));
+  comparer();
+}
