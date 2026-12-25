@@ -152,3 +152,17 @@ const COMMANDES = {
   encoder: (t) => { ouvrir("base64"); $("enc-clair").value = t; convertir("encoder"); return $("enc-code").value; },
   decoder: (t) => { ouvrir("base64"); $("enc-code").value = t; convertir("decoder"); return $("enc-erreur").textContent || $("enc-clair").value; },
 };
+$("invite").onsubmit = (e) => {
+  e.preventDefault();
+  const [, nom, reste] = /^\s*(\S*)\s*(.*)$/.exec($("commande").value);
+  if (!nom) return;
+  const cle = nom.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const texte = Object.hasOwn(COMMANDES, cle) ? COMMANDES[cle](reste) : `« ${nom} » n'existe pas. Tape « aide ».`;
+  $("sortie").textContent = texte;
+  $("sortie").hidden = !texte;
+  $("commande").value = "";
+};
+
+reglerGenre();
+calculer(versOctets(""));
+ouvrir(location.hash.slice(1));
