@@ -81,3 +81,19 @@ function analyserMotDePasse(mdp) {
   return { essais, raisons };
 }
 
+// Transforme des secondes en texte lisible
+function dureeLisible(s) {
+  if (s < 1) return "tout de suite";
+  const unites = [["seconde", 60], ["minute", 60], ["heure", 24], ["jour", 30], ["mois", 12], ["an", 1000]];
+  let v = s;
+  for (const [nom, taille] of unites) {
+    if (v < taille) {
+      const n = Math.floor(v);
+      return `${n} ${nom}${n > 1 && nom !== "mois" ? "s" : ""}`;
+    }
+    v /= taille;
+  }
+  if (v < 1000) return `${Math.floor(v)} 000 ans`;
+  if (v < 1e6) return `${Math.floor(v / 1000)} million${v >= 2000 ? "s" : ""} d'années`;
+  return "plus vieux que la Terre";
+}
