@@ -72,3 +72,19 @@ document.querySelectorAll("[name=genre]").forEach((r) => (r.onchange = reglerGen
 $("gen-taille").oninput = $("gen-symboles").onchange = $("gen-autre").onclick = generer;
 $("gen-copier").onclick = (e) => copier($("gen-sortie").textContent, e.target);
 
+// ---------- Lien ----------
+function testerLien() {
+  const texte = $("lien-texte").value.trim(), v = $("lien-verdict");
+  $("lien-raisons").replaceChildren();
+  $("lien-decoupe").replaceChildren();
+  v.className = "gros";
+  if (!texte) { v.textContent = "Colle un lien"; return; }
+  const r = analyserLien(texte);
+  if (!r) { v.textContent = "Ce n'est pas un lien web"; return; }
+  // on montre en jaune la seule partie qui compte : le vrai domaine
+  const hote = r.u.hostname;
+  $("lien-decoupe").append(r.u.protocol + "//" + (r.u.username ? r.u.username + "@" : "") + hote.slice(0, hote.length - r.dom.length), balise("b", r.dom), r.u.pathname + r.u.search);
+  [v.textContent, v.className] = r.points >= 60 ? ["Dangereux", "gros mal"] : r.points >= 30 ? ["Suspect", "gros moyen"]
+    : r.officiel ? ["Site officiel connu", "gros bien"] : ["Rien de louche", "gros bien"];
+  $("lien-raisons").append(...r.raisons.map((t) => balise("li", t)));
+}
