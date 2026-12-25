@@ -10,3 +10,16 @@ function auHasard(max) {
 }
 const choisir = (liste) => liste[auHasard(liste.length)];
 
+function genererPhrase(n) {
+  const mots = Array.from({ length: n }, () => choisir(LISTE));
+  const place = auHasard(n);
+  mots[place] = mots[place][0].toUpperCase() + mots[place].slice(1) + auHasard(100);
+  return { texte: mots.join("-"), bits: n * Math.log2(LISTE.length) + Math.log2(n * 100) };
+}
+function genererHasard(n, symboles) {
+  // pas de l, I, 1, O, 0 : on les confond
+  let lettres = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  if (symboles) lettres += "!@#$%&*+-_=?.:";
+  return { texte: Array.from({ length: n }, () => choisir(lettres)).join(""), bits: n * Math.log2(lettres.length) };
+}
+
