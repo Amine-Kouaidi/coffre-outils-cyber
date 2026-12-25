@@ -6,3 +6,8 @@
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--fond);color:var(--texte);font:16px/1.55 JB,monospace}
 header{background:var(--creux);padding:18px clamp(16px,5vw,64px) 0}
 #invite{display:flex;gap:12px;align-items:baseline;font-size:20px}#invite label{color:var(--menthe);font-weight:700}
+#commande{flex:1;min-width:0;background:none;border:0;color:var(--texte);font:inherit;caret-color:var(--jaune);padding:8px 0}#commande:focus{outline:0}#invite:focus-within{box-shadow:0 2px 0 var(--jaune)}
+::placeholder{color:#a585a9;opacity:1}
+#sortie{margin:10px 0 0;color:var(--doux);font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;margin-top:16px}
+button,.fichier{font:700 16px JB,monospace;color:var(--texte);background:none;border:2px solid var(--trait);border-radius:0;padding:10px 16px;cursor:pointer;display:inline-block}
