@@ -2,3 +2,7 @@
 @font-face{font-family:JB;src:url(polices/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
 @font-face{font-family:JB;src:url(polices/jetbrains-mono-latin-800-normal.woff2);font-weight:800}
 :root{--fond:#2a1230;--creux:#1c0a21;--trait:#5b3565;--texte:#f6ebf4;--doux:#c9aecb;--jaune:#ffd447;--menthe:#7ce3b4;--mal:#ff8a80;--moyen:#ffb45e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--fond);color:var(--texte);font:16px/1.55 JB,monospace}
+header{background:var(--creux);padding:18px clamp(16px,5vw,64px) 0}
+#invite{display:flex;gap:12px;align-items:baseline;font-size:20px}#invite label{color:var(--menthe);font-weight:700}
