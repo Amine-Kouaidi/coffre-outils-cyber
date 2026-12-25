@@ -9,3 +9,75 @@ const CLAVIER = ["azertyuiop", "qsdfghjklm", "wxcvbn", "qwertyuiop", "asdfghjkl"
 // a -> @, e -> 3... les pirates connaissent ces astuces
 const sansAstuce = (m) => m.toLowerCase().replace(/[@4]/g, "a").replace(/3/g, "e").replace(/[1!]/g, "i").replace(/0/g, "o").replace(/[$5]/g, "s").replace(/7/g, "t");
 
+function analyserMotDePasse(mdp) {
+  const raisons = [];
+  const bas = mdp.toLowerCase();
+  if (COURANTS.includes(bas) || COURANTS.includes(sansAstuce(mdp))) {
+    return { essais: 100, raisons: ["Il est dans la liste des mots de passe les plus utilisés."] };
+  }
+
+  // On coupe le mot de passe en morceaux faciles et on multiplie les essais
+  let essais = 1;
+  let i = 0;
+  let hasard = 0; // caracteres vraiment imprevisibles
+  const dejaDit = new Set();
+  const dire = (t) => { if (!dejaDit.has(t)) { dejaDit.add(t); raisons.push(t); } };
+
+  while (i < mdp.length) {
+    const reste = mdp.slice(i), resteBas = bas.slice(i), resteClair = sansAstuce(reste);
+    let taille = 0;
+
+    // 1. un mot connu
+    const mot = [...COURANTS, ...MOTS].filter((m) => m.length >= 4 && (resteBas.startsWith(m) || resteClair.startsWith(m)))
+      .sort((a, b) => b.length - a.length)[0];
+    if (mot) {
+      taille = mot.length;
+      essais *= 3000 * (reste.slice(0, taille) === mot ? 1 : 6); // majuscules ou astuces : un peu mieux
+      dire(`« ${reste.slice(0, taille)} » est un mot que les pirates testent en premier.`);
+    }
+    // 1 bis. un mot de la liste du generateur (LISTE est dans outils.js)
+    if (!taille) {
+      const autre = LISTE.filter((m) => resteBas.startsWith(m)).sort((a, b) => b.length - a.length)[0];
+      if (autre) {
+        taille = autre.length;
+        essais *= LISTE.length;
+        dire("Il contient des mots simples : c'est solide seulement s'il y en a au moins 6, choisis au hasard.");
+      }
+    }
+    // 2. une annee
+    if (!taille && /^(19[4-9]\d|20[0-3]\d)/.test(reste)) {
+      taille = 4;
+      essais *= 100;
+      dire(`« ${reste.slice(0, 4)} » ressemble à une année.`);
+    }
+    // 3. une suite du clavier (azerty, 1234, abcd), dans les deux sens
+    if (!taille) {
+      for (const l of CLAVIER) {
+        for (const suite of [l, [...l].reverse().join("")]) {
+          let n = 0;
+          const depart = suite.indexOf(resteBas[0]);
+          while (depart >= 0 && depart + n < suite.length && suite[depart + n] === resteBas[n]) n++;
+          if (n >= 3 && n > taille) taille = n;
+        }
+      }
+      if (taille) { essais *= 40 * taille; dire(`« ${reste.slice(0, taille)} » est une suite facile.`); }
+    }
+    // 4. le meme caractere repete
+    if (!taille) {
+      const m = /^(.)\1{2,}/.exec(reste);
+      if (m) { taille = m[0].length; essais *= 90 * taille; dire(`« ${m[0]} » : le même caractère répété.`); }
+    }
+    // 5. sinon : un caractere au hasard
+    if (!taille) {
+      const c = mdp[i];
+      essais *= /\d/.test(c) ? 10 : /[a-z]/.test(c) ? 26 : /[A-Z]/.test(c) ? 52 : 80;
+      hasard++;
+      taille = 1;
+    }
+    i += taille;
+  }
+  if (mdp.length < 12) dire("Il est court : vise au moins 14 caractères.");
+  if (!raisons.length) dire(hasard > 0 ? "Pas de mot connu ni de suite facile." : "Plusieurs morceaux, c'est bien.");
+  return { essais, raisons };
+}
+
