@@ -97,3 +97,12 @@ function md5(octets) {
   return enHex(r.buffer);
 }
 
+async function toutesEmpreintes(octets) {
+  const r = { "MD5": md5(octets) };
+  for (const nom of ["SHA-1", "SHA-256", "SHA-512"]) r[nom] = enHex(await crypto.subtle.digest(nom, octets));
+  return r;
+}
+
+// ---------- Encodage ----------
+const versOctets = (t) => new TextEncoder().encode(t);
+const versTexte = (o) => new TextDecoder("utf-8", { fatal: true }).decode(o);
