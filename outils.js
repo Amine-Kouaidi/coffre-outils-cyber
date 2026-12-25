@@ -25,3 +25,13 @@ function genererHasard(n, symboles) {
 
 // ---------- Liens ----------
 const MARQUES = { paypal: "paypal.com", amazon: "amazon.fr", netflix: "netflix.com", microsoft: "microsoft.com", apple: "apple.com", google: "google.com", facebook: "facebook.com", instagram: "instagram.com", whatsapp: "whatsapp.com", laposte: "laposte.fr", colissimo: "colissimo.fr", chronopost: "chronopost.fr", ameli: "ameli.fr", impots: "impots.gouv.fr", antai: "antai.gouv.fr", vinted: "vinted.fr", leboncoin: "leboncoin.fr", creditagricole: "credit-agricole.fr", boursobank: "boursobank.com", steam: "steampowered.com", discord: "discord.com", linkedin: "linkedin.com" };
+const VRAIS = new Set([...Object.values(MARQUES), "paypal.fr", "amazon.com", "live.com", "office.com", "microsoftonline.com", "icloud.com", "google.fr", "steamcommunity.com", "vinted.com", "laposte.net", "github.com", "discord.gg"]);
+const RACCOURCIS = new Set(["bit.ly", "tinyurl.com", "t.co", "is.gd", "cutt.ly", "rb.gy", "ow.ly", "tiny.cc"]);
+const FINS_LOUCHES = new Set("top xyz icu tk ml ga cf gq click work buzz rest zip mov cam sbs cfd".split(" "));
+const DOUBLES = new Set(["co.uk", "co.jp", "com.br", "com.au", "gouv.fr", "com.fr"]);
+
+function domaine(hote) {
+  const m = hote.split(".");
+  return m.slice(DOUBLES.has(m.slice(-2).join(".")) ? -3 : -2).join(".");
+}
+
