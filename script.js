@@ -131,3 +131,14 @@ function convertir(sens) {
   try { $(vers).value = ENCODAGES[$("enc-type").value][sens]($(de).value); }
   catch { $("enc-erreur").textContent = "Ce texte n'est pas dans le bon format."; }
 }
+$("enc-clair").oninput = $("enc-type").onchange = () => convertir("encoder");
+$("enc-code").oninput = () => convertir("decoder");
+
+// ---------- La ligne de commande ----------
+const AIDE = `mdp <texte>       tester un mot de passe
+generer           en créer un nouveau
+lien <adresse>    analyser un lien
+hash <texte>      calculer les empreintes
+encoder <texte>   passer en Base64
+decoder <texte>   revenir au texte
+effacer           vider cette zone`;
