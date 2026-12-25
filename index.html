@@ -20,3 +20,17 @@
 </header>
 
 <main>
+  <section id="mdp">
+    <h1>En combien de temps il craque ?</h1>
+    <div class="champ"><input id="mdp-texte" type="password" aria-label="Mot de passe à tester" placeholder="Mot de passe à tester" autocomplete="off" spellcheck="false"><button id="mdp-voir">Voir</button></div>
+    <div class="jauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="gros" id="mdp-temps">Écris un mot de passe</p>
+    <p id="mdp-phrase" class="doux">Le temps affiché est pour un pirate qui a volé la base d'un site mal protégé.</p>
+    <table id="mdp-table" hidden>
+      <tr><th>Sur le site, avec une limite</th><td id="t-site"></td></tr>
+      <tr><th>Base volée, bien protégée (bcrypt)</th><td id="t-lent"></td></tr>
+      <tr><th>Base volée, mal protégée (MD5)</th><td id="t-vite"></td></tr>
+    </table>
+    <ul id="mdp-raisons"></ul>
+  </section>
+
