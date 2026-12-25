@@ -142,3 +142,13 @@ hash <texte>      calculer les empreintes
 encoder <texte>   passer en Base64
 decoder <texte>   revenir au texte
 effacer           vider cette zone`;
+const COMMANDES = {
+  aide: () => AIDE,
+  effacer: () => "",
+  mdp: (t) => { ouvrir("mdp"); $("mdp-texte").value = t; testerMdp(); return ""; },
+  generer: () => { ouvrir("generer"); generer(); return $("gen-sortie").textContent; },
+  lien: (t) => { ouvrir("lien"); $("lien-texte").value = t; testerLien(); return ""; },
+  hash: (t) => { ouvrir("hash"); $("hash-texte").value = t; calculer(versOctets(t)); return ""; },
+  encoder: (t) => { ouvrir("base64"); $("enc-clair").value = t; convertir("encoder"); return $("enc-code").value; },
+  decoder: (t) => { ouvrir("base64"); $("enc-code").value = t; convertir("decoder"); return $("enc-erreur").textContent || $("enc-clair").value; },
+};
