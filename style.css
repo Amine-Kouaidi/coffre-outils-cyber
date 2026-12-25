@@ -11,3 +11,8 @@ header{background:var(--creux);padding:18px clamp(16px,5vw,64px) 0}
 #sortie{margin:10px 0 0;color:var(--doux);font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 nav{display:flex;flex-wrap:wrap;margin-top:16px}
 button,.fichier{font:700 16px JB,monospace;color:var(--texte);background:none;border:2px solid var(--trait);border-radius:0;padding:10px 16px;cursor:pointer;display:inline-block}
+button:hover,.fichier:hover{border-color:var(--doux)}
+:focus-visible,.fichier:focus-within{outline:3px solid var(--jaune);outline-offset:2px}
+nav button{border:0;color:var(--doux);font-weight:400}nav button[aria-current]{background:var(--fond);color:var(--jaune);font-weight:700}
+.principal{background:var(--jaune);border-color:var(--jaune);color:#2a1230}.principal:hover{background:#ffe07d}
+main{flex:1;width:100%;max-width:980px;padding:44px clamp(16px,5vw,64px) 40px}
