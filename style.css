@@ -21,3 +21,6 @@ h1{font-size:clamp(24px,3.6vw,36px);font-weight:800;letter-spacing:-.04em;line-h
 .champ input,textarea,select{width:100%;min-width:0;background:var(--creux);color:var(--texte);border:2px solid var(--trait);border-radius:0;font:18px/1.5 JB,monospace;padding:13px 15px}
 textarea{height:130px;resize:vertical;font-size:16px;margin:6px 0 12px;display:block}select{width:auto;margin-bottom:16px}
 .jauge{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.jauge i{height:14px;background:var(--creux)}
+.gros{font-size:clamp(28px,5.4vw,54px);font-weight:800;letter-spacing:-.05em;line-height:1.1;margin:22px 0 10px;overflow-wrap:anywhere}
+.doux{color:var(--doux)}.bien{color:var(--menthe)}.mal{color:var(--mal)}.moyen{color:var(--moyen)}
+table{border-collapse:collapse;width:100%;margin:22px 0}th,td{border-top:1px solid var(--trait);padding:10px 0;text-align:left;font-weight:400}td{font-weight:700;text-align:right;padding-left:16px}
