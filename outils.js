@@ -23,3 +23,5 @@ function genererHasard(n, symboles) {
   return { texte: Array.from({ length: n }, () => choisir(lettres)).join(""), bits: n * Math.log2(lettres.length) };
 }
 
+// ---------- Liens ----------
+const MARQUES = { paypal: "paypal.com", amazon: "amazon.fr", netflix: "netflix.com", microsoft: "microsoft.com", apple: "apple.com", google: "google.com", facebook: "facebook.com", instagram: "instagram.com", whatsapp: "whatsapp.com", laposte: "laposte.fr", colissimo: "colissimo.fr", chronopost: "chronopost.fr", ameli: "ameli.fr", impots: "impots.gouv.fr", antai: "antai.gouv.fr", vinted: "vinted.fr", leboncoin: "leboncoin.fr", creditagricole: "credit-agricole.fr", boursobank: "boursobank.com", steam: "steampowered.com", discord: "discord.com", linkedin: "linkedin.com" };
