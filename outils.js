@@ -106,3 +106,18 @@ async function toutesEmpreintes(octets) {
 // ---------- Encodage ----------
 const versOctets = (t) => new TextEncoder().encode(t);
 const versTexte = (o) => new TextDecoder("utf-8", { fatal: true }).decode(o);
+const ENCODAGES = {
+  base64: {
+    encoder: (t) => btoa(Array.from(versOctets(t), (o) => String.fromCharCode(o)).join("")),
+    decoder: (t) => versTexte(Uint8Array.from(atob(t.replace(/\s/g, "").replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))),
+  },
+  hex: {
+    encoder: (t) => enHex(versOctets(t)),
+    decoder: (t) => {
+      const p = t.replace(/0x|[\s:]/gi, "");
+      if (p.length % 2 || /[^0-9a-f]/i.test(p)) throw new Error();
+      return versTexte(Uint8Array.from(p.match(/../g) || [], (h) => parseInt(h, 16)));
+    },
+  },
+  url: { encoder: encodeURIComponent, decoder: decodeURIComponent },
+};
