@@ -34,3 +34,6 @@ input[type=radio],input[type=checkbox],input[type=range]{accent-color:var(--jaun
 .decoupe{font-size:19px;overflow-wrap:anywhere;color:#a585a9;margin:0}.decoupe b{color:var(--jaune)}
 .fichier input{position:absolute;opacity:0;width:1px;height:1px}
 #hash-liste{margin:20px 0}.emp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;border-top:1px solid var(--trait);padding:10px 0}.emp code{font:14px/1.5 JB;overflow-wrap:anywhere}.emp button{padding:6px 11px;font-size:14px}.emp b{color:var(--doux)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:20px}.deux textarea{height:220px}
+footer{padding:18px clamp(16px,5vw,64px);color:var(--doux);background:var(--creux);font-size:14px}
+@media(max-width:640px){.deux{grid-template-columns:minmax(0,1fr)}.emp{grid-template-columns:1fr auto}.emp code{grid-column:1/-1;grid-row:2}nav button{padding:9px 10px;font-size:15px}#invite{font-size:16px}}
