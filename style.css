@@ -1,0 +1,4 @@
+@font-face{font-family:JB;src:url(polices/jetbrains-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:JB;src:url(polices/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:JB;src:url(polices/jetbrains-mono-latin-800-normal.woff2);font-weight:800}
+:root{--fond:#2a1230;--creux:#1c0a21;--trait:#5b3565;--texte:#f6ebf4;--doux:#c9aecb;--jaune:#ffd447;--menthe:#7ce3b4;--mal:#ff8a80;--moyen:#ffb45e}
