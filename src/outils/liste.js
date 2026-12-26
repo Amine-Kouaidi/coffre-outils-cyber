@@ -1,0 +1,41 @@
+// Le catalogue : une fiche par outil. La recherche, le menu et le tableau de bord lisent cette liste.
+export const CATEGORIES = { secrets: "Secrets", verifier: "Vérifier", fichiers: "Fichiers et photos", codes: "Codes et jetons" };
+export const OUTILS = [
+  { id: "password-lab", nom: "Password Lab", icone: "key-round", cat: "secrets", bref: "Teste un mot de passe, explique ses faiblesses et en crée de solides.",
+    mots: "mot de passe mdp password générateur générer robustesse entropie phrase force passphrase",
+    intro: ["Tapez un mot de passe : l'outil cherche les mots, dates et suites qu'un pirate essaierait en premier.", "Comparez le temps qu'il tiendrait face à deux attaquants, selon la façon dont le site l'a protégé.", "Créez-en un nouveau au hasard, ou une phrase facile à retenir."], limite: "Une estimation reste une estimation : un mot de passe déjà volé sur un autre site est à changer, même s'il est long." },
+  { id: "url-analyzer", nom: "URL Analyzer", icone: "link", cat: "verifier", bref: "Découpe une adresse et montre les pièges, sans jamais la visiter.",
+    mots: "lien url adresse site phishing hameçonnage arnaque domaine http https suspect",
+    intro: ["Collez une adresse : chaque partie prend sa couleur.", "Passez la souris sur une partie pour savoir à quoi elle sert.", "Lisez les signes relevés, du plus grave au moins grave."], limite: "Seule l'écriture de l'adresse est étudiée. Une arnaque peut avoir une adresse tout à fait normale." },
+  { id: "hash-lab", nom: "Hash Lab", icone: "fingerprint", cat: "verifier", bref: "Calcule l'empreinte d'un fichier et compare deux fichiers.",
+    mots: "hash empreinte sha sha256 sha512 sha1 md5 somme contrôle checksum intégrité comparer avalanche",
+    intro: ["Une empreinte est comme une empreinte digitale : elle identifie un contenu.", "Comparez-la à celle donnée par le site officiel pour savoir si un téléchargement a été modifié.", "Changez une seule lettre et regardez toute l'empreinte changer."], limite: "SHA-1 et MD5 sont là pour les anciens fichiers. Pour la sécurité, utilisez SHA-256 ou SHA-512." },
+  { id: "file-encryption", nom: "File Encryption", icone: "file-lock-2", cat: "secrets", bref: "Protège un fichier avec un mot de passe, puis le rouvre.",
+    mots: "chiffrement chiffrer déchiffrer crypter décrypter aes argon2 fichier protéger verrouiller coffre encrypt",
+    intro: ["Choisissez un fichier et un mot de passe solide.", "Le coffre fabrique un nouveau fichier .coffre. L'original n'est pas touché.", "Revenez ici avec le même mot de passe pour le rouvrir."], limite: "Mot de passe perdu = fichier perdu. Il n'existe aucune porte de secours." },
+  { id: "steganography-lab", nom: "Steganography Lab", icone: "image", cat: "fichiers", bref: "Cache un message dans les pixels d'une image, ou le retrouve.",
+    mots: "stéganographie cacher message image secret lsb pixel dissimuler extraire",
+    intro: ["Chaque couleur d'un pixel est un nombre de 0 à 255. On change seulement son dernier bit.", "L'œil ne voit rien, mais le message est là.", "Avec un mot de passe, le message est chiffré avant d'être caché."], limite: "Envoyez l'image comme fichier : WhatsApp, Instagram ou une conversion en JPEG détruisent le message." },
+  { id: "privacy-cleaner", nom: "Privacy Cleaner", icone: "camera-off", cat: "fichiers", bref: "Montre ce qu'une photo raconte sur vous, puis l'efface.",
+    mots: "exif métadonnées metadata photo gps localisation nettoyer supprimer vie privée appareil",
+    intro: ["Une photo peut contenir le lieu, l'heure et l'appareil utilisé.", "L'outil affiche tout ce qu'il trouve, en commençant par le plus sensible.", "Il fabrique une copie nettoyée, sans retoucher les pixels."], limite: "Il n'enlève pas ce qu'on voit sur l'image : un visage, une plaque ou un nom de rue restent visibles." },
+  { id: "qr-inspector", nom: "QR Inspector", icone: "qr-code", cat: "verifier", bref: "Lit un QR code depuis une image sans l'ouvrir.",
+    mots: "qr code qrcode lecteur scanner flash wifi",
+    intro: ["Prenez le QR code en photo ou faites une capture d'écran.", "Déposez l'image ici, ou collez-la avec Ctrl + V.", "Lisez ce qu'il contient vraiment avant de décider."], limite: "Rien n'est ouvert et aucune redirection n'est suivie : pour les vérifier, il faudrait contacter le site." },
+  { id: "classical-crypto-lab", nom: "Classical Crypto Lab", icone: "scroll-text", cat: "codes", bref: "César et Vigenère, avec une roue et un tableau animés.",
+    mots: "césar cesar vigenère vigenere chiffre code ancien roue décalage cryptographie classique rot13",
+    intro: ["César décale toutes les lettres du même nombre de cases.", "Vigenère change de décalage à chaque lettre, grâce à un mot-clé.", "Regardez comment on les casse, vous comprendrez pourquoi on ne les utilise plus."], limite: "Ces codes sont historiques. Ils ne protègent rien aujourd'hui : utilisez File Encryption." },
+  { id: "jwt-inspector", nom: "JWT Inspector", icone: "braces", cat: "codes", bref: "Ouvre un jeton JWT et montre ce qu'il révèle.",
+    mots: "jwt json web token jeton claims bearer signature header payload",
+    intro: ["Un JWT est un badge que les sites donnent après la connexion.", "Il a trois parties : l'en-tête, le contenu et la signature.", "Le contenu est lisible par tous : l'outil signale ce qui ne devrait pas y être."], limite: "Décoder n'est pas vérifier. Sans la clé, personne ne peut dire ici si le jeton est vrai." },
+  { id: "encoder", nom: "Encoder", icone: "binary", cat: "codes", bref: "Passe un texte en Base64, hexadécimal, binaire ou URL, et l'inverse.",
+    mots: "base64 encoder décoder hexadécimal hex binaire url encodage convertir",
+    intro: ["Choisissez un format.", "Écrivez à gauche pour encoder, à droite pour décoder.", "Les accents et les emoji sont gérés."], limite: "Encoder n'est pas chiffrer : n'importe qui peut revenir en arrière." },
+];
+export const PAGES = [
+  { id: "dashboard", nom: "Dashboard", icone: "layout-dashboard", mots: "accueil tableau de bord" },
+  ...OUTILS,
+  { id: "cyber-challenges", nom: "Cyber Challenges", icone: "flag", bref: "Dix énigmes à résoudre avec les outils du coffre.", mots: "défi défis ctf jeu énigme badge niveau xp challenge" },
+  { id: "settings", nom: "Settings", icone: "settings", bref: "Thème, animations et données gardées sur l'appareil.", mots: "réglages paramètres thème sombre clair matrix animation effacer options" },
+];
+export const page = (id) => PAGES.find((p) => p.id === id);
