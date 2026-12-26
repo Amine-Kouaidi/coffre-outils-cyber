@@ -1,84 +1,20 @@
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'">
 <title>Coffre à outils cyber</title>
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Dix outils de cybersécurité qui marchent entièrement dans le navigateur, sans rien envoyer.">
+<meta name="theme-color" content="#080B12">
+<meta name="referrer" content="no-referrer">
+<!-- La page n'a le droit de contacter personne (connect-src 'none'). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23111B2B' stroke='%23263449' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2300D9FF' stroke-width='2'/%3E%3Cpath d='M16 4v8M16 20v8M4 16h8M20 16h8' stroke='%2300D9FF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/app.css">
 </head>
-<body>
-<header>
-  <form id="invite" autocomplete="off">
-    <label for="commande">coffre&nbsp;$</label>
-    <input id="commande" placeholder="tape « aide », ou « hash bonjour »" spellcheck="false" autocapitalize="off">
-  </form>
-  <pre id="sortie" aria-live="polite" hidden></pre>
-  <nav aria-label="Outils">
-    <button data-outil="mdp">mot de passe</button><button data-outil="generer">générer</button><button data-outil="lien">lien</button><button data-outil="hash">hash</button><button data-outil="base64">encoder</button>
-  </nav>
-</header>
-
-<main>
-  <section id="mdp">
-    <h1>En combien de temps il craque ?</h1>
-    <div class="champ"><input id="mdp-texte" type="password" aria-label="Mot de passe à tester" placeholder="Mot de passe à tester" autocomplete="off" spellcheck="false"><button id="mdp-voir">Voir</button></div>
-    <div class="jauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="gros" id="mdp-temps">Écris un mot de passe</p>
-    <p id="mdp-phrase" class="doux">Le temps affiché est pour un pirate qui a volé la base d'un site mal protégé.</p>
-    <table id="mdp-table" hidden>
-      <tr><th>Sur le site, avec une limite</th><td id="t-site"></td></tr>
-      <tr><th>Base volée, bien protégée (bcrypt)</th><td id="t-lent"></td></tr>
-      <tr><th>Base volée, mal protégée (MD5)</th><td id="t-vite"></td></tr>
-    </table>
-    <ul id="mdp-raisons"></ul>
-  </section>
-
-  <section id="generer" hidden>
-    <h1>Un mot de passe solide</h1>
-    <output id="gen-sortie"></output>
-    <div class="ligne"><button class="principal" id="gen-autre">Un autre</button><button id="gen-copier">Copier</button><span id="gen-force" class="doux"></span></div>
-    <fieldset><legend>Type</legend>
-      <label><input type="radio" name="genre" value="phrase" checked> Des mots, facile à retenir</label>
-      <label><input type="radio" name="genre" value="hasard"> Des caractères au hasard</label>
-    </fieldset>
-    <label class="curseur">Longueur <b id="gen-nb"></b><input type="range" id="gen-taille"></label>
-    <label id="gen-ligne-symboles"><input type="checkbox" id="gen-symboles" checked> Avec des symboles</label>
-  </section>
-
-  <section id="lien" hidden>
-    <h1>Ce lien est-il louche ?</h1>
-    <div class="champ"><input id="lien-texte" aria-label="Lien à analyser" placeholder="https://…" spellcheck="false" autocapitalize="off"></div>
-    <p id="lien-decoupe" class="decoupe"></p>
-    <p class="gros" id="lien-verdict">Colle un lien</p>
-    <p class="doux">Le lien n'est jamais ouvert, on lit juste son texte.</p>
-    <ul id="lien-raisons"></ul>
-  </section>
-
-  <section id="hash" hidden>
-    <h1>L'empreinte d'un texte ou d'un fichier</h1>
-    <textarea id="hash-texte" aria-label="Texte à hacher" placeholder="Texte à hacher" spellcheck="false"></textarea>
-    <label class="fichier">Choisir un fichier<input type="file" id="hash-fichier"></label> <span id="hash-nom" class="doux"></span>
-    <div id="hash-liste"></div>
-    <label for="hash-attendu">Comparer avec une empreinte donnée par un site</label>
-    <div class="champ"><input id="hash-attendu" placeholder="Colle l'empreinte attendue" spellcheck="false"></div>
-    <p id="hash-verdict"></p>
-  </section>
-
-  <section id="base64" hidden>
-    <h1>Encoder et décoder</h1>
-    <select id="enc-type" aria-label="Format"><option value="base64">Base64</option><option value="hex">Hexadécimal</option><option value="url">URL (%20)</option></select>
-    <div class="deux">
-      <div><label for="enc-clair">Texte normal</label><textarea id="enc-clair" spellcheck="false"></textarea></div>
-      <div><label for="enc-code">Texte encodé</label><textarea id="enc-code" spellcheck="false"></textarea></div>
-    </div>
-    <p id="enc-erreur" class="mal" role="alert"></p>
-    <p class="doux">Encoder n'est pas chiffrer : tout le monde peut décoder.</p>
-  </section>
-</main>
-<footer>Tout reste dans ton navigateur. La page n'a pas le droit d'envoyer quoi que ce soit.</footer>
-<script src="motdepasse.js"></script>
-<script src="outils.js"></script>
-<script src="script.js"></script>
+<body class="porte-fermee">
+<div id="porte"></div>
+<div id="app"><noscript><p>Ce coffre a besoin de JavaScript : c'est lui qui fait les calculs sur votre appareil.</p></noscript></div>
+<script src="site/app.js"></script>
 </body>
 </html>
