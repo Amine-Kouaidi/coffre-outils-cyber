@@ -1,0 +1,68 @@
+/* Couleurs, thèmes, texte */
+@font-face { font-family: "Instrument Sans"; src: url("polices/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("polices/jetbrains-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("polices/jetbrains-mono-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --fond: #080B12; --fond2: #0E1420; --carte: #111B2B; --creux: #0A101A; --bord: #263449; --bord2: #3A4C67;
+  --cyan: #00D9FF; --bleu: #3878FF; --texte: #F2F6FC; --texte2: #8796AA; --texte3: #A9B6C8;
+  --vert: #28D17C; --rouge: #FF5364; --ambre: #FFB84D; --sur-accent: #03121A;
+  --acier: linear-gradient(178deg, #18253A, #111B2B 45%, #0F1826); --reflet: rgba(255, 255, 255, .06);
+  --lueur: 0 0 26px rgba(0, 217, 255, .2); --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .22);
+  --p1: #FF8FA3; --p2: #7CC4FF; --p3: #C9A6FF; --p4: #28D17C; --p5: #FFB84D; --p6: #5BE3E0; --p7: #F5A3E0; --p8: #B8C4D6;
+  --ui: "Instrument Sans", system-ui, "Segoe UI", sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --fond: #EEF2F7; --fond2: #FFFFFF; --carte: #FFFFFF; --creux: #F4F7FB; --bord: #CDD7E4; --bord2: #9FB0C6;
+  --cyan: #00748F; --bleu: #2359D8; --texte: #0D1626; --texte2: #55647A; --texte3: #3D4B60;
+  --vert: #12764A; --rouge: #C4243B; --ambre: #8F5A00; --sur-accent: #FFFFFF;
+  --acier: linear-gradient(178deg, #FFFFFF, #F8FAFD 50%, #EDF2F8); --reflet: rgba(255, 255, 255, .9);
+  --lueur: 0 8px 26px rgba(0, 116, 143, .16); --ombre: 0 1px 2px rgba(20, 35, 60, .06), 0 8px 24px rgba(20, 35, 60, .06);
+  --p1: #B3203A; --p2: #1D5FBF; --p3: #6A3FC0; --p4: #12764A; --p5: #8F5A00; --p6: #00706E; --p7: #A02A86; --p8: #55647A;
+}
+[data-theme="matrix"] {
+  color-scheme: dark;
+  --fond: #020503; --fond2: #050C07; --carte: #07130B; --creux: #030804; --bord: #17452A; --bord2: #27704A;
+  --cyan: #39FF88; --bleu: #1FBF63; --texte: #D9FFE6; --texte2: #78BD92; --texte3: #A2DDB8;
+  --vert: #39FF88; --rouge: #FF7676; --ambre: #F0DC5A; --sur-accent: #021208;
+  --acier: linear-gradient(178deg, #0A1C10, #07130B 50%, #050E08); --reflet: rgba(57, 255, 136, .08);
+  --lueur: 0 0 24px rgba(57, 255, 136, .22); --ombre: none;
+  --p1: #FF9E9E; --p2: #7DE8FF; --p3: #D6C2FF; --p4: #39FF88; --p5: #F0DC5A; --p6: #5FF0C8; --p7: #FFB0EC; --p8: #A2DDB8;
+  --ui: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+[data-theme="matrix"] body { background-image: linear-gradient(rgba(57, 255, 136, .035) 1px, transparent 1px); background-size: 100% 4px; font-size: 15px; }
+
+*, ::before, ::after { box-sizing: border-box; }
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 400 16px/1.55 var(--ui); min-height: 100dvh; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, pre { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem); line-height: 1.12; font-weight: 650; letter-spacing: -.022em; font-stretch: 92%; text-wrap: balance; }
+h1:focus { outline: none; }
+h2 { font-size: 1.12rem; font-weight: 620; letter-spacing: -.008em; line-height: 1.3; }
+h3 { font-size: 1rem; font-weight: 620; line-height: 1.3; }
+[data-theme="matrix"] :is(h1, h2, h3) { font-weight: 700; letter-spacing: -.03em; }
+p { text-wrap: pretty; }
+a { color: var(--cyan); text-underline-offset: 3px; }
+code, pre, kbd, .mono { font-family: var(--mono); font-variant-ligatures: none; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 6px; }
+::selection { background: color-mix(in srgb, var(--cyan) 35%, transparent); }
+.icone { width: 1.2em; height: 1.2em; flex: none; stroke-width: 1.75; }
+.hors-ecran { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; padding: 0; margin: -1px; }
+.discret { color: var(--texte2); } .discret .icone { width: 1em; height: 1em; vertical-align: -.12em; }
+.aide { color: var(--texte2); font-size: .875rem; line-height: 1.5; }
+.erreur { color: var(--rouge); font-size: .9rem; } .erreur:empty { display: none; }
+kbd { display: inline-block; font-size: .75rem; line-height: 1; padding: .32em .5em; border: 1px solid var(--bord2); border-bottom-width: 2px; border-radius: 5px; color: var(--texte3); background: var(--creux); white-space: nowrap; }
+@view-transition { navigation: none; }
+::view-transition-old(root) { animation: sortir .14s ease both; }
+::view-transition-new(root) { animation: entrer .26s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes sortir { to { opacity: 0; } }
+@keyframes entrer { from { opacity: 0; transform: translateY(8px); } }
+.reduit *, .reduit ::before, .reduit ::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
